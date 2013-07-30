@@ -1000,12 +1000,12 @@ public class UiObject {
         if(steps == 0)
             steps = 1;
 
-        final float stepX1 = (endPoint1.x - startPoint1.x) / steps;
-        final float stepY1 = (endPoint1.y - startPoint1.y) / steps;
-        final float stepX2 = (endPoint2.x - startPoint2.x) / steps;
-        final float stepY2 = (endPoint2.y - startPoint2.y) / steps;
+        final float stepX1 = (float)(endPoint1.x - startPoint1.x) / steps;
+        final float stepY1 = (float)(endPoint1.y - startPoint1.y) / steps;
+        final float stepX2 = (float)(endPoint2.x - startPoint2.x) / steps;
+        final float stepY2 = (float)(endPoint2.y - startPoint2.y) / steps;
 
-        int eventX1, eventY1, eventX2, eventY2;
+        float eventX1, eventY1, eventX2, eventY2;
         eventX1 = startPoint1.x;
         eventY1 = startPoint1.y;
         eventX2 = startPoint2.x;
@@ -1018,15 +1018,15 @@ public class UiObject {
         // Include the first and last touch downs in the arrays of steps
         for (int i = 0; i < steps + 1; i++) {
             PointerCoords p1 = new PointerCoords();
-            p1.x = eventX1;
-            p1.y = eventY1;
+            p1.x = (int)eventX1;
+            p1.y = (int)eventY1;
             p1.pressure = 1;
             p1.size = 1;
             points1[i] = p1;
 
             PointerCoords p2 = new PointerCoords();
-            p2.x = eventX2;
-            p2.y = eventY2;
+            p2.x = (int)eventX2;
+            p2.y = (int)eventY2;
             p2.pressure = 1;
             p2.size = 1;
             points2[i] = p2;
