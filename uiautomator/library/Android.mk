@@ -34,6 +34,11 @@ include $(BUILD_STATIC_JAVA_LIBRARY)
 include $(CLEAR_VARS)
 LOCAL_SRC_FILES := $(uiautomator.core_src_files)
 LOCAL_JAVA_LIBRARIES := $(uiautomator.core_java_libraries)
+
+#Include the vendor-jars.mk to add dependency frameworks
+#core packages by vendor to  LOCAL_JAVA_LIBRARIES
+-include frameworks/base/core/vendor-jars.mk
+
 LOCAL_MODULE_CLASS := JAVA_LIBRARIES
 LOCAL_DROIDDOC_SOURCE_PATH := $(LOCAL_PATH)/core-src \
 	$(LOCAL_PATH)/testrunner-src
